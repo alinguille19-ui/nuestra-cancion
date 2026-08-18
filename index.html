@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff1f5">
+<title>Nuestra canción ❤️</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;width:100%;height:100%;overflow:hidden}
+  body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:linear-gradient(135deg,#fff1f5 0%,#fff 55%,#ffe8ef 100%);
+    color:#333;
+    -webkit-tap-highlight-color:transparent;
+    user-select:none;
+  }
+  #screen{
+    width:100vw;height:100vh;
+    min-height:100svh;
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;
+    cursor:pointer;
+    padding:28px;
+    position:relative;
+  }
+  .card{
+    width:min(92vw,520px);
+    padding:38px 26px 32px;
+    border-radius:28px;
+    background:rgba(255,255,255,.82);
+    box-shadow:0 16px 50px rgba(120,50,75,.15);
+    backdrop-filter:blur(8px);
+  }
+  .heart{
+    font-size:68px;
+    line-height:1;
+    animation:pulse 1.8s infinite;
+  }
+  h1{font-size:32px;margin:18px 0 8px}
+  p{font-size:17px;color:#777;margin:0 0 24px}
+  .tap{
+    display:inline-block;
+    padding:14px 24px;
+    border-radius:999px;
+    background:#333;
+    color:white;
+    font-size:16px;
+  }
+  #status{margin-top:18px;font-size:14px;color:#999}
+  #audio{display:none}
+  @keyframes pulse{50%{transform:scale(1.08)}}
+  .playing .tap{background:#b8325d}
+</style>
+</head>
+<body>
+<div id="screen" aria-label="Toca para reproducir la canción">
+  <div class="card">
+    <div class="heart">❤️</div>
+    <h1>Nuestra canción</h1>
+    <p>Una canción para nuestra historia</p>
+    <div class="tap">👆 Toca cualquier parte para comenzar</div>
+    <div id="status">La música comenzará con tu primer toque</div>
+  </div>
+</div>
+
+<audio id="audio" preload="auto" playsinline>
+  <source src="nuestra-cancion.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const screen = document.getElementById('screen');
+const audio = document.getElementById('audio');
+const status = document.getElementById('status');
+let started = false;
+
+async function startMusic(e){
+  if(e) e.preventDefault();
+  if(started) return;
+  try{
+    await audio.play();
+    started = true;
+    screen.classList.add('playing');
+    status.textContent = '🎵 Reproduciendo nuestra canción ❤️';
+    document.querySelector('.tap').textContent = '🎵 Disfruta nuestra canción';
+  }catch(err){
+    status.textContent = 'Toca nuevamente para reproducir 🎵';
+  }
+}
+
+screen.addEventListener('pointerup', startMusic, {passive:false});
+screen.addEventListener('touchend', startMusic, {passive:false});
+screen.addEventListener('click', startMusic);
+</script>
+</body>
+</html>
